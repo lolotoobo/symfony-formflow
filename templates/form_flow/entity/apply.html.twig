@@ -1,0 +1,135 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Candidature - Étape {{ currentStepNumber }}/{{ stepsCount }}{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        {# Messages flash #}
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endfor %}
+
+        <div class="card">
+            <div class="card-header bg-white py-4">
+                {# Indicateur d'étapes #}
+                <div class="step-indicator">
+                    {% set steps = [
+                        {name: 'personal', label: 'Personnel', icon: 'person'},
+                        {name: 'experience', label: 'Expérience', icon: 'briefcase'},
+                        {name: 'application', label: 'Candidature', icon: 'file-earmark-text'}
+                    ] %}
+
+                    {% for loop_index, step in steps %}
+                        {% set stepNumber = loop_index + 1 %}
+                        {% set isActive = currentStepName == step.name %}
+                        {% set isCompleted = currentStepNumber > stepNumber %}
+
+                        <div class="step {{ isActive ? 'active' : '' }} {{ isCompleted ? 'completed' : '' }}">
+                            <div class="step-number">
+                                {% if isCompleted %}
+                                    <i class="bi bi-check"></i>
+                                {% else %}
+                                    {{ stepNumber }}
+                                {% endif %}
+                            </div>
+                            <span class="step-label">{{ step.label }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="card-body p-4 p-lg-5">
+                <h2 class="h4 mb-4">
+                    {% if currentStepName == 'personal' %}
+                        <i class="bi bi-person-circle text-primary me-2"></i>
+                        Informations personnelles
+                    {% elseif currentStepName == 'experience' %}
+                        <i class="bi bi-briefcase text-primary me-2"></i>
+                        Expérience professionnelle
+                    {% else %}
+                        <i class="bi bi-file-earmark-text text-primary me-2"></i>
+                        Détails de la candidature
+                    {% endif %}
+                </h2>
+
+                {{ form_start(form, {attr: {class: 'needs-validation', novalidate: 'novalidate', 'data-turbo': 'false'}}) }}
+
+                    {# Rendu des champs du formulaire #}
+                    {% for field in form %}
+                        {% if field.vars.name not in ['navigator', '_token'] %}
+                            <div class="mb-3">
+                                {{ form_row(field) }}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+
+                    {# Navigation #}
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            {% if form.navigator.previous is defined %}
+                                {{ form_widget(form.navigator.previous, {
+                                    attr: {class: 'btn btn-outline-secondary btn-navigation'},
+                                    label: '<i class="bi bi-arrow-left me-2"></i>Précédent',
+                                    label_html: true
+                                }) }}
+                            {% endif %}
+                        </div>
+
+                        <div class="text-muted">
+                            Étape {{ currentStepNumber }} sur {{ stepsCount }}
+                        </div>
+
+                        <div>
+                            {% if form.navigator.next is defined %}
+                                {{ form_widget(form.navigator.next, {
+                                    attr: {class: 'btn btn-primary btn-navigation'},
+                                    label: 'Suivant <i class="bi bi-arrow-right ms-2"></i>',
+                                    label_html: true
+                                }) }}
+                            {% endif %}
+
+                            {% if form.navigator.finish is defined %}
+                                {{ form_widget(form.navigator.finish, {
+                                    attr: {class: 'btn btn-success btn-navigation'},
+                                    label: '<i class="bi bi-check-lg me-2"></i>Soumettre',
+                                    label_html: true
+                                }) }}
+                            {% endif %}
+                        </div>
+                    </div>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+
+        {# Informations de debug (optionnel) #}
+        {% if app.debug %}
+        <div class="card mt-4">
+            <div class="card-header bg-secondary text-white">
+                <i class="bi bi-bug me-2"></i>Debug Info
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Étape actuelle</dt>
+                    <dd class="col-sm-8"><code>{{ currentStepName }}</code></dd>
+
+                    <dt class="col-sm-4">Numéro d'étape</dt>
+                    <dd class="col-sm-8">{{ currentStepNumber }} / {{ stepsCount }}</dd>
+
+                    <dt class="col-sm-4">Validation group</dt>
+                    <dd class="col-sm-8"><code>{{ currentStepName }}</code></dd>
+                </dl>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

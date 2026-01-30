@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}FormFlow avec Entity - Symfony 7.4+{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body p-5">
+                <div class="text-center mb-5">
+                    <i class="bi bi-input-cursor-text display-1 text-primary mb-3"></i>
+                    <h1 class="h2 mb-3">FormFlow avec Entity</h1>
+                    <p class="lead text-muted">
+                        Découvrez la nouvelle fonctionnalité <strong>FormFlow</strong> de Symfony 7.4+
+                        pour créer des formulaires multi-étapes élégants.
+                    </p>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-md-4">
+                        <div class="text-center p-3 bg-light rounded">
+                            <i class="bi bi-1-circle-fill text-primary fs-1 mb-2"></i>
+                            <h5>Informations personnelles</h5>
+                            <p class="text-muted small mb-0">Nom, email, téléphone</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center p-3 bg-light rounded">
+                            <i class="bi bi-2-circle-fill text-primary fs-1 mb-2"></i>
+                            <h5>Expérience</h5>
+                            <p class="text-muted small mb-0">Poste, compétences, éducation</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center p-3 bg-light rounded">
+                            <i class="bi bi-3-circle-fill text-primary fs-1 mb-2"></i>
+                            <h5>Candidature</h5>
+                            <p class="text-muted small mb-0">Poste souhaité, salaire, disponibilité</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <a href="{{ path('app_form_flow_entity_apply') }}" class="btn btn-primary btn-lg px-5">
+                        <i class="bi bi-play-fill me-2"></i>Commencer la candidature
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header bg-dark text-white">
+                <i class="bi bi-person-lines-fill me-2"></i>> {{ 'Applications' |trans }}
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>{{ 'Available from' |trans }}</th>
+                        <th>{{ 'Full name' |trans }}</th>
+                        <th>{{ 'Desired position' |trans }}</th>
+                        <th>{{ 'Expected salary' |trans }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for application in applications %}
+                        <tr>
+                            <td>{{ application.availableFrom |date('d/m/Y') }}</td>
+                            <td>{{ application.fullName }}</td>
+                            <td>{{ application.desiredPosition }}</td>
+                            <td>{{ application.expectedSalary }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
